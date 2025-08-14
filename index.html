@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zodex Files</title>
+<style>
+    body {
+        margin: 0;
+        font-family: sans-serif;
+        background: #000;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    header {
+        background: #4B0082;
+        width: 100%;
+        padding: 15px;
+        text-align: center;
+        font-size: 1.5em;
+    }
+    button {
+        margin: 15px;
+        padding: 10px 15px;
+        background: #6a0dad;
+        color: white;
+        border: none;
+        cursor: pointer;
+        font-size: 1em;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+        width: 90%;
+        max-width: 500px;
+    }
+    li {
+        background: #111;
+        margin: 5px 0;
+        padding: 10px;
+        border: 1px solid #4B0082;
+        word-break: break-word;
+    }
+</style>
+</head>
+<body>
+
+<header>Zodex Files</header>
+<button id="openBtn">📂 Open Folder</button>
+<ul id="fileList"></ul>
+
+<script>
+    const openBtn = document.getElementById('openBtn');
+    const fileList = document.getElementById('fileList');
+
+    openBtn.onclick = async () => {
+        try {
+            const dirHandle = await window.showDirectoryPicker();
+            fileList.innerHTML = '';
+            for await (const entry of dirHandle.values()) {
+                let listItem = document.createElement('li');
+                if (entry.kind === 'file') {
+                    listItem.textContent = `📄 ${entry.name}`;
+                } else {
+                    listItem.textContent = `📁 ${entry.name}`;
+                }
+                fileList.appendChild(listItem);
+            }
+        } catch (err) {
+            alert('Permission denied or action cancelled.');
+        }
+    };
+</script>
+
+</body>
+</html>
